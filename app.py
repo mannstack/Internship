@@ -23,5 +23,8 @@ class Handler(SimpleHTTPRequestHandler):
   try:
    x=json.loads(self.rfile.read(int(self.headers['Content-Length']))); v=[float(x[k]) for k in features]; self.send_data(json.dumps({'score':float(model.predict(pd.DataFrame([v],columns=features))[0])}))
   except Exception: self.send_error(400,'Invalid input')
-if __name__=='__main__':
- print('EduPulse AI: http://127.0.0.1:8765',flush=True); ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+if __name__ == '__main__':
+    port = int(os.environ.get("PORT", 8765))
+    print(f"EduPulse AI running on port {port}", flush=True)
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+
